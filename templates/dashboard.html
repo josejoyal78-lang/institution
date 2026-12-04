@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <h1>{{ stats.total_students }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Average Marks</h3>
+        <h1>{{ "%.2f"|format(stats.average_marks or 0) }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Highest Marks</h3>
+        <h1>{{ stats.highest_marks or 0 }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Lowest Marks</h3>
+        <h1>{{ stats.lowest_marks or 0 }}</h1>
+    </div>
+
+</div>
+
+<h2>Department Statistics</h2>
+
+<table>
+    <tr>
+        <th>Department</th>
+        <th>Students</th>
+    </tr>
+
+    {% for item in departments %}
+    <tr>
+        <td>{{ item.department }}</td>
+        <td>{{ item.total }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}
